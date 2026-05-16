@@ -1,0 +1,24 @@
+;; Polls for AMD GPU and CPU
+(defpoll gpu_load :interval "1s" "cat /sys/class/drm/card1/device/gpu_busy_percent")
+;; Replace hwmon1 with your actual path if needed
+(defpoll gpu_temp :interval "1s" "cat /sys/class/drm/card1/device/hwmon/hwmon1/temp1_input | awk '{print $1/1000}'")
+(defpoll cpu_temp :interval "1s" "sensors | grep 'Tdie' | awk '{print $2}' | tr -d '+°C'")
+
+(defwidget monitor []
+  (box :class "monitor-outer" :orientation "v" :space-evenly false
+    (label :class "title" :text "System Stats")
+    (box :class "stat-row" :space-evenly true :spacing -50
+      (label :class "text" :text "CPU")
+      (label :class "text" :text "${round(EWW_CPU.avg, 0)}% @ ${cpu_temp}°C"))
+    (box :class "stat-row" :space-evenly true :spacing -50
+      (label :class "text" :text "GPU")
+      (label :class "text" :text "${gpu_load}% @ ${gpu_temp}°C"))))
+
+(defwindow system_monitor
+  :monitor 0
+  :geometry (geometry :x "6px" :y "6px" :width "195px" :anchor "bottom left")
+  :stacking "fg"
+  :exclusive false
+  :focusable false
+  (monitor))
+

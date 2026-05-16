@@ -1,0 +1,27 @@
+* {
+  all: unset;
+}
+
+.monitor-outer {
+  background-color: rgba(82, 14, 137, 0.2);
+  border-radius: 7px;
+  padding: 2px;
+  color: rgba(192, 4, 142, 0.65);
+}
+
+.text {
+  margin: -5px -20px -5px -20px;
+  padding: 0;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 3px;
+  color: rgba(192, 4, 142, 0.65);
+}
+
+.stat-row {
+  
+  margin: 5px 0;
+}
