@@ -130,8 +130,10 @@ button:hover {
 }
 
 #battery {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: rgba(192, 4, 142, 0.85);
+    margin: 5px;
+    border-radius: 15px;
+    color: #520E89;
 }
 
 #battery.charging, #battery.plugged {
@@ -208,7 +210,10 @@ label:focus {
 }
 
 #network {
-    background-color: #2980b9;
+    background-color: rgba(192, 4, 142, 0.85);
+    margin: 5px;
+    color: #520E89;
+    border-radius: 20px;
 }
 
 #network.disconnected {
@@ -310,9 +315,9 @@ label:focus {
     background: rgba(192, 4, 142, 0.85);
     border-radius: 20px;
     color: #520E89;
-    padding: 0 5px;
+    padding: 0 0px;
     margin: 5px 5px;
-    min-width: 16px;
+    min-width: 18px;
 }
 
 #keyboard-state {

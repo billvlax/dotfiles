@@ -19,7 +19,7 @@
        // "mpd",
        // "idle_inhibitor",
         "pulseaudio",
-       // "network",
+        "network",
        // "power-profiles-daemon",
         "cpu",
         "memory",
@@ -27,7 +27,7 @@
        // "backlight",
        // "keyboard-state",
         "hyprland/language",
-       // "battery",
+        "battery",
        // "battery#bat2",
        // "clock",
         "tray"
@@ -118,12 +118,12 @@
         "format-alt": "{:%Y-%m-%d}"
     },
     "cpu": {
-        "format": "{usage}% ",
+        "format": "{usage}% CPU",
         "tooltip": false,
         "on-click": "kitty btop"
     },
     "memory": {
-        "format": "{}% "
+        "format": "{}% MEM"
     },
     "temperature": {
         "hwmon-path": "/sys/class/hwmon/hwmon2/temp2_input",
@@ -141,10 +141,10 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
+        "format": "{capacity}%",
+        "format-full": "{capacity}%",
+        "format-charging": "{capacity}%",
+        "format-plugged": "{capacity}%",
         "format-alt": "{time} {icon}",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
@@ -166,21 +166,21 @@
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-wifi": "{essid} ({signalStrength}%)",
         "format-ethernet": "{ipaddr}/{cidr} ",
         "tooltip-format": "{ifname} via {gwaddr} ",
         "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-disconnected": "Disconnected",
+        "on-click": "kitty nmtui"
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} {format_source}",
+        "format": "{volume}% {format_source}",
         "format-bluetooth": "{volume}% {icon} {format_source}",
         "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
+        "format-muted": "M {format_source}",
+        "format-source": "{volume}% Audio",
+        "format-source-muted": "M",
         "format-icons": {
             "headphone": "",
             "hands-free": "",
